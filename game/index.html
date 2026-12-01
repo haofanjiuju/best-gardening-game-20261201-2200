@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunpatch Garden — a tiny gardening game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%BB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">🌻</span>
+    <span class="brand-name">Sunpatch Garden</span>
+    <span class="brand-tag">tend it · water it · sell it</span>
+  </div>
+  <div class="calendar-box">
+    <div id="season-label" class="season-label">🌸 Spring · Day 1/7</div>
+    <div id="calendar" class="calendar" aria-label="Days of the season"></div>
+    <div id="day-label" class="day-label">Year day 1 / 28</div>
+  </div>
+  <div class="top-right">
+    <div id="coins" class="coins">🪙 40</div>
+    <button id="mute-btn" class="mini-btn" type="button">🔊 Sound</button>
+    <button id="new-game-btn" class="mini-btn" type="button">↺ New year</button>
+    <button id="end-day-btn" class="end-day-btn" type="button">🌙 End Day <span class="key-hint">(Space)</span></button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="panel left">
+    <section>
+      <h2>Tools <span class="hint">keys 1–4</span></h2>
+      <div id="tool-bar" class="tool-bar"></div>
+      <p id="tool-hint" class="tool-hint">Click a planted plot to water it</p>
+    </section>
+    <section>
+      <h2>Seed Pouch <span class="hint">click a seed to pick it · click its price to buy</span></h2>
+      <div id="seed-list" class="seed-list"></div>
+    </section>
+    <section class="goal">
+      <h2>Season Goal</h2>
+      <div class="goal-bar"><div id="goal-fill" class="goal-fill"></div></div>
+      <p id="goal-text" class="goal-text">Season goal: 0 / 120 coins earned</p>
+    </section>
+  </aside>
+
+  <section class="garden-wrap">
+    <canvas id="garden" width="768" height="648"></canvas>
+    <p id="summary-line" class="summary-line">0 harvested · 0 planted · 0 waterings</p>
+    <p class="howto">Plant with the trowel (2), water with the can (3), harvest ripe crops with the hand (1). Water and soil carry between days — a dry plot stalls, two dry days wilt it. ★ crops are this season's favourites: they grow faster and sell for 1.5×.</p>
+  </section>
+
+  <aside class="panel right">
+    <section>
+      <h2>Harvest Basket</h2>
+      <ul id="basket-list" class="basket-list"></ul>
+      <p id="basket-total" class="basket-total">Basket is empty.</p>
+      <button id="sell-btn" class="sell-btn" type="button">💰 Sell harvest</button>
+    </section>
+    <section>
+      <h2>This Season Loves</h2>
+      <ul id="season-guide" class="guide-list"></ul>
+    </section>
+    <section>
+      <h2>Garden Journal</h2>
+      <ul id="journal" class="journal"></ul>
+    </section>
+  </aside>
+</main>
+
+<div id="day-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="day-modal-title">
+  <div class="modal-card">
+    <h2 id="day-modal-title">Day 1 ends — good night, garden</h2>
+    <div id="day-modal-body"></div>
+    <button id="modal-close" class="end-day-btn" type="button">Back to the garden →</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

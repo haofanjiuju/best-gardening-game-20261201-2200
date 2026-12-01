@@ -1,0 +1,178 @@
+/* Sunpatch Garden — a warm, tidy palette of its own: cream paper, sage
+   green, terracotta wood and gold. The beds stay the hero; the panels sit
+   quietly at the sides in plain, readable text. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f3ead8;
+  color: #3a3129;
+  min-width: 1240px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 18px;
+  background: #fff8e7;
+  border-bottom: 3px solid #d9c49a;
+}
+
+.brand { display: flex; align-items: baseline; gap: 8px; flex-shrink: 0; }
+.brand-icon { font-size: 26px; }
+.brand-name { font-size: 22px; font-weight: 800; color: #4a6b3a; letter-spacing: 0.3px; white-space: nowrap; }
+.brand-tag { font-size: 13px; color: #8a7a5f; font-style: italic; white-space: nowrap; }
+
+.calendar-box { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.season-label { font-size: 17px; font-weight: 700; color: #5d4630; }
+.calendar { display: flex; gap: 5px; }
+.cal-day {
+  width: 26px; height: 26px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 50%;
+  background: #e8dcc3;
+  font-size: 13px; font-weight: 600; color: #8a7a5f;
+}
+.cal-day.past { background: #c9b892; color: #fff; }
+.cal-day.today { background: #e9a13b; color: #fff; outline: 2px solid #b97e1e; }
+.day-label { font-size: 13px; color: #8a7a5f; white-space: nowrap; }
+
+.top-right { display: flex; align-items: center; gap: 10px; }
+.coins { font-size: 20px; font-weight: 800; color: #8a6a1e; background: #ffefb0; border: 2px solid #e9c46a; border-radius: 999px; padding: 5px 14px; }
+
+.mini-btn {
+  font: inherit; font-size: 13px;
+  background: #fff; border: 2px solid #d9c49a; border-radius: 8px;
+  padding: 6px 10px; cursor: pointer; color: #5d4630;
+}
+.mini-btn:hover { background: #fdf3d8; }
+
+.end-day-btn {
+  font: inherit; font-size: 15px; font-weight: 700;
+  background: #4a6b3a; color: #fff; border: none; border-radius: 10px;
+  padding: 9px 16px; cursor: pointer;
+}
+.end-day-btn:hover { background: #3c5830; }
+.end-day-btn:disabled { background: #b9b09a; cursor: default; }
+.key-hint { font-size: 12px; font-weight: 400; opacity: 0.8; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 236px 1fr 252px;
+  gap: 14px;
+  padding: 14px 18px;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.panel section {
+  background: #fffdf6;
+  border: 2px solid #e0d3b3;
+  border-radius: 12px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.panel h2 { font-size: 15px; margin: 0 0 8px; color: #4a6b3a; }
+.panel h2 .hint { font-size: 11px; font-weight: 400; color: #a08d68; }
+
+.tool-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tool-btn {
+  font: inherit;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: #f7efdc; border: 2px solid #d9c49a; border-radius: 10px;
+  padding: 8px 4px; cursor: pointer; color: #5d4630;
+}
+.tool-btn:hover { background: #fdf3d8; }
+.tool-btn.selected { background: #dcecc9; border-color: #4a6b3a; box-shadow: 0 0 0 2px #7fb069; }
+.tool-icon { font-size: 22px; }
+.tool-name { font-size: 13px; font-weight: 700; }
+.tool-key { font-size: 11px; color: #a08d68; }
+.tool-hint { font-size: 12.5px; color: #8a7a5f; margin: 8px 0 0; min-height: 30px; }
+
+.seed-list { display: flex; flex-direction: column; gap: 6px; }
+.seed-row {
+  font: inherit;
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 6px;
+  align-items: center;
+  text-align: left;
+  background: #f7efdc; border: 2px solid #e0d3b3; border-radius: 9px;
+  padding: 6px 8px; cursor: pointer; color: #3a3129;
+}
+.seed-row:hover { background: #fdf3d8; }
+.seed-row.selected { background: #dcecc9; border-color: #4a6b3a; }
+.seed-icon { font-size: 18px; grid-row: 1 / 3; }
+.seed-name { font-size: 13.5px; font-weight: 700; }
+.seed-meta { font-size: 11.5px; color: #8a7a5f; grid-column: 2; }
+.seed-count { font-size: 14px; font-weight: 800; color: #4a6b3a; grid-column: 3; grid-row: 1; }
+.seed-buy {
+  font-size: 11.5px; color: #8a6a1e; background: #ffefb0;
+  border: 1px solid #e9c46a; border-radius: 999px; padding: 2px 7px;
+  grid-column: 3; grid-row: 2; cursor: pointer;
+}
+.seed-buy:hover { background: #ffe08a; }
+
+.goal-bar { height: 12px; background: #e8dcc3; border-radius: 999px; overflow: hidden; }
+.goal-fill { height: 100%; width: 0; background: linear-gradient(90deg, #7fb069, #e9a13b); transition: width 0.4s; }
+.goal-text { font-size: 12.5px; color: #8a7a5f; margin: 6px 0 0; }
+
+.garden-wrap { display: flex; flex-direction: column; align-items: center; }
+#garden {
+  border: 3px solid #a9805a;
+  border-radius: 14px;
+  background: #dcefe0;
+  box-shadow: 0 4px 18px rgba(93, 70, 48, 0.18);
+  max-width: 100%;
+  height: auto;
+}
+.summary-line { font-size: 13.5px; font-weight: 600; color: #5d4630; margin: 10px 0 4px; }
+.howto { font-size: 12.5px; color: #8a7a5f; max-width: 720px; text-align: center; margin: 4px 0 0; line-height: 1.5; }
+
+.basket-list, .guide-list, .journal {
+  list-style: none; margin: 0; padding: 0;
+  font-size: 13.5px;
+}
+.basket-list li, .guide-list li {
+  display: block;
+  padding: 5px 0; border-bottom: 1px dashed #e0d3b3;
+}
+.basket-list li { display: flex; justify-content: space-between; gap: 8px; }
+.guide-list li .guide-detail { display: block; font-size: 12px; color: #8a7a5f; }
+.basket-list li:last-child, .guide-list li:last-child { border-bottom: none; }
+.empty-note { color: #a08d68; font-style: italic; }
+.basket-total { font-size: 13px; font-weight: 700; color: #8a6a1e; margin: 8px 0; }
+.sell-btn {
+  font: inherit; font-size: 14px; font-weight: 700;
+  width: 100%;
+  background: #e9a13b; color: #fff; border: none; border-radius: 9px;
+  padding: 9px; cursor: pointer;
+}
+.sell-btn:hover { background: #d18a26; }
+.sell-btn:disabled { background: #c9b892; cursor: default; }
+.next-season { color: #8a7a5f; font-style: italic; }
+.journal li { padding: 5px 0; border-bottom: 1px dashed #e0d3b3; line-height: 1.45; }
+.journal li:last-child { border-bottom: none; }
+
+.modal {
+  position: fixed; inset: 0;
+  background: rgba(58, 49, 41, 0.55);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10;
+}
+.modal.hidden { display: none; }
+.modal-card {
+  background: #fffdf6;
+  border: 3px solid #d9c49a;
+  border-radius: 16px;
+  padding: 22px 26px;
+  max-width: 480px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+.modal-card h2 { margin: 0 0 10px; color: #4a6b3a; font-size: 19px; }
+.modal-card p { font-size: 14.5px; line-height: 1.55; margin: 6px 0; }
+.modal-card .end-day-btn { margin-top: 12px; }
